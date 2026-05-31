@@ -1,0 +1,53 @@
+{
+  "NextUserId": 3,
+  "NextTaskId": 2,
+  "NextLabResultId": 3,
+  "Users": [
+    {
+      "Id": 1,
+      "Username": "admin",
+      "Password": "123",
+      "Role": "Admin",
+      "Variant": 0,
+      "AvailableTasks": "1,2,3,4,5,6,7"
+    },
+    {
+      "Id": 2,
+      "Username": "student",
+      "Password": "123",
+      "Role": "Student",
+      "Variant": 1,
+      "AvailableTasks": "1,2,3,4"
+    }
+  ],
+  "Tasks": [
+    {
+      "Id": 1,
+      "VariantNumber": 1,
+      "TaskNumber": 1,
+      "InputParameters": "R=10; U=220"
+    }
+  ],
+  "LabResults": [
+    {
+      "Id": 1,
+      "UserId": 1,
+      "LabNumber": 1,
+      "StepKey": "series",
+      "FieldKey": "R1",
+      "Input": "10",
+      "Status": "\u0422\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u043E\u0442 \u043A\u043E\u043D\u0441\u043E\u043B\u044C\u043D\u043E\u0433\u043E \u043A\u043B\u0438\u0435\u043D\u0442\u0430",
+      "CreatedAt": "2026-05-29T11:09:32.8664581+06:00"
+    },
+    {
+      "Id": 2,
+      "UserId": 1,
+      "LabNumber": 1,
+      "StepKey": "series",
+      "FieldKey": "R1",
+      "Input": "10",
+      "Status": "\u0422\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u043E\u0442 \u043A\u043E\u043D\u0441\u043E\u043B\u044C\u043D\u043E\u0433\u043E \u043A\u043B\u0438\u0435\u043D\u0442\u0430",
+      "CreatedAt": "2026-05-29T11:14:03.9892332+06:00"
+    }
+  ]
+}

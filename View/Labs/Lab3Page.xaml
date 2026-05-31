@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="studing.View.Labs.Lab3Page"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:studing.ViewModels.Labs"
+    Shell.NavBarIsVisible="False"
+    Title="Lab3">
+
+    <ScrollView>
+        <Grid Padding="12" RowDefinitions="Auto,Auto,*,Auto">
+
+            <Border Grid.Row="0" Padding="12" BackgroundColor="Black">
+                <Label Text="{Binding PageTitle}"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+            </Border>
+
+            <Label Grid.Row="1"
+                   Margin="0,8,0,8"
+                   Text="{Binding StepTitle}"
+                   FontSize="18"
+                   FontAttributes="Bold"/>
+
+            <Grid Grid.Row="2"
+                  ColumnDefinitions="5*,2*"
+                  ColumnSpacing="12">
+
+                <VerticalStackLayout Grid.Column="0" Spacing="12">
+
+                    <!-- Таблица 3.1: только опыт -->
+                    <Border Stroke="#777" StrokeThickness="1" Padding="8">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Таблица 3.1"
+                                   FontSize="16"
+                                   FontAttributes="Bold" />
+
+                            <CollectionView ItemsSource="{Binding Rows}"
+                                            IsVisible="{Binding ShowTable}">
+                                <CollectionView.Header>
+                                    <Grid ColumnDefinitions="3*,*,*,*,*"
+                                          Padding="0,0,0,6">
+                                        <Label Grid.Column="0" Text="Элемент схемы" FontAttributes="Bold" />
+                                        <Label Grid.Column="1" Text="U" HorizontalOptions="Center" />
+                                        <Label Grid.Column="2" Text="I" HorizontalOptions="Center" />
+                                        <Label Grid.Column="3" Text="P" HorizontalOptions="Center" />
+                                        <Label Grid.Column="4" Text="φ" HorizontalOptions="Center" />
+                                    </Grid>
+                                </CollectionView.Header>
+
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:Lab3RowViewModel">
+                                        <Grid ColumnDefinitions="3*,*,*,*,*"
+                                              Padding="0,6">
+                                            <Label Grid.Column="0" Text="{Binding Element}" />
+                                            <Label Grid.Column="1" Text="{Binding U}" HorizontalOptions="Center" />
+                                            <Label Grid.Column="2" Text="{Binding I}" HorizontalOptions="Center" />
+                                            <Label Grid.Column="3" Text="{Binding P}" HorizontalOptions="Center" />
+                                            <Label Grid.Column="4" Text="{Binding Phi}" HorizontalOptions="Center" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+
+                            <Label Text="Включите схему, чтобы увидеть таблицу."
+                                   IsVisible="{Binding ShowTable, Converter={x:Static x:Null}}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Схема -->
+                    <Border Stroke="#777" StrokeThickness="1" Padding="12">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Схема" FontSize="18" FontAttributes="Bold"/>
+                            <Image Source="{Binding CurrentSchemeImage}"
+                                   HeightRequest="280"
+                                   Aspect="AspectFit"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <Border Grid.Column="1" Stroke="#777" StrokeThickness="1" Padding="16">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Управление" FontSize="18" FontAttributes="Bold"/>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="Включить схему" VerticalOptions="Center"/>
+                            <Switch IsToggled="{Binding IsSchemeEnabled}"/>
+                        </HorizontalStackLayout>
+
+                        <Button Text="Задание" Command="{Binding ShowTaskCommand}" />
+                        <Button Text="Вычисления" Command="{Binding ShowCalculationsCommand}" />
+                        <Button Text="Завершить" Command="{Binding FinishLabCommand}" IsVisible="{Binding CanFinish}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="3" Padding="10" Stroke="#777" StrokeThickness="1">
+                <Label Text="{Binding StatusText}" />
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

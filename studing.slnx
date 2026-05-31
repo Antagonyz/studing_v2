@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="studing.csproj" />
+  <Project Path="studing.Api/studing.Api.csproj" />
+  <Project Path="studing.ClientTest/studing.ClientTest.csproj" />
+</Solution>

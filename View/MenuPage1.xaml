@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:studing.ViewModels"
+             x:Class="studing.View.MenuPage1"
+             Shell.NavBarIsVisible="False"
+             Title="MenuPage1">
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+        <Label Text="{Binding CurrentUser.Username, StringFormat='Привет, {0}!'}" 
+               FontSize="24" HorizontalOptions="Center" FontAttributes="Bold"/>
+
+        <Label Text="Выберите лабораторную" 
+               FontSize="18" HorizontalOptions="Center" />
+
+        <Picker Title="-- Нажмите для выбора --"
+        ItemsSource="{Binding AvailableLabs}" 
+        SelectedItem="{Binding SelectedLab}"
+        FontSize="16" />
+
+        <Button Text="Перейти к выполнению" 
+                Command="{Binding StartLabCommand}"
+                Margin="0,20,0,0" />
+
+    </VerticalStackLayout>
+</ContentPage>

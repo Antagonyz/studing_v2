@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="studing.View.Labs.LabCalculationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:model="clr-namespace:studing.Model.Labs"
+    Title="Вычисления">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Введите результаты вычислений"
+                   FontSize="24"
+                   FontAttributes="Bold"/>
+
+            <CollectionView ItemsSource="{Binding Fields}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:CalculationField">
+                        <Grid ColumnDefinitions="2*,*,*"
+                              Padding="0,6">
+                            <Label Text="{Binding Label}"
+                                   VerticalOptions="Center"/>
+
+                            <Entry Grid.Column="1"
+                                   Text="{Binding Input}"
+                                   Keyboard="Numeric"/>
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding Status}"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Проверить всё"
+                    Clicked="OnValidateAllClicked"/>
+
+            <Button Text="Закрыть"
+                    Command="{Binding CloseCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

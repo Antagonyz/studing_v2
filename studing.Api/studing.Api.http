@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:5169
+
+### Ping
+GET {{baseUrl}}/api/ping
+
+### Users
+GET {{baseUrl}}/api/users
+
+### Login
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123"
+}
+
+### Lab variant
+GET {{baseUrl}}/api/labs/1/variant/1
+
+### Save lab result
+POST {{baseUrl}}/api/lab-results
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "labNumber": 1,
+  "stepKey": "series",
+  "fieldKey": "R1",
+  "input": "10",
+  "status": "Верно"
+}
+
+### Recent API logs
+GET {{baseUrl}}/api/logs/recent?lines=50

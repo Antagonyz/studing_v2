@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="studing.View.Labs.Lab1Page"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False"
+    Title="Lab1">
+
+    <ScrollView>
+        <Grid Padding="12" RowDefinitions="Auto,Auto,*,Auto">
+
+            <Border Grid.Row="0" Padding="12" BackgroundColor="Black">
+                <Label Text="{Binding PageTitle}"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+            </Border>
+
+            <Label Grid.Row="1"
+                   Margin="0,8,0,8"
+                   Text="{Binding StepTitle}"
+                   FontSize="18"
+                   FontAttributes="Bold"/>
+
+            <Grid Grid.Row="2"
+                  ColumnDefinitions="4*,2*"
+                  ColumnSpacing="12">
+
+                <VerticalStackLayout Grid.Column="0" Spacing="12">
+
+                    <!-- Таблица 1.1 -->
+                    <Border Stroke="#777" StrokeThickness="1" Padding="8"
+                            IsVisible="{Binding CanGoNext}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Таблица 1.1"
+                                   FontSize="16"
+                                   FontAttributes="Bold" />
+
+                            <Grid ColumnDefinitions="*,*,*,*,*,*"
+                                  RowDefinitions="Auto,Auto">
+                                <Label Grid.Column="0" Text="E, В" HorizontalOptions="Center" />
+                                <Label Grid.Column="1" Text="R1, Ом" HorizontalOptions="Center" />
+                                <Label Grid.Column="2" Text="R2, Ом" HorizontalOptions="Center" />
+                                <Label Grid.Column="3" Text="I, А" HorizontalOptions="Center" />
+                                <Label Grid.Column="4" Text="U1, В" HorizontalOptions="Center" />
+                                <Label Grid.Column="5" Text="U2, В" HorizontalOptions="Center" />
+
+                                <Label Grid.Row="1" Grid.Column="0" Text="{Binding EValue}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding R1Value}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="2" Text="{Binding R2Value}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="3" Text="{Binding IValue}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="4" Text="{Binding U1Value}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="5" Text="{Binding U2Value}" HorizontalOptions="Center" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Таблица 1.2 -->
+                    <Border Stroke="#777" StrokeThickness="1" Padding="8"
+                            IsVisible="{Binding CanFinish}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Таблица 1.2"
+                                   FontSize="16"
+                                   FontAttributes="Bold" />
+
+                            <Grid ColumnDefinitions="*,*,*,*,*,*,*,*"
+                                  RowDefinitions="Auto,Auto">
+                                <Label Grid.Column="0" Text="E, В" HorizontalOptions="Center" />
+                                <Label Grid.Column="1" Text="R1, Ом" HorizontalOptions="Center" />
+                                <Label Grid.Column="2" Text="R2, Ом" HorizontalOptions="Center" />
+                                <Label Grid.Column="3" Text="I1, А" HorizontalOptions="Center" />
+                                <Label Grid.Column="4" Text="I2, А" HorizontalOptions="Center" />
+                                <Label Grid.Column="5" Text="I3, А" HorizontalOptions="Center" />
+                                <Label Grid.Column="6" Text="U1, В" HorizontalOptions="Center" />
+                                <Label Grid.Column="7" Text="U2, В" HorizontalOptions="Center" />
+
+                                <Label Grid.Row="1" Grid.Column="0" Text="{Binding EValue}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding R1Value}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="2" Text="{Binding R2Value}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="3" Text="{Binding I1Value}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="4" Text="{Binding I2Value}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="5" Text="{Binding I3Value}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="6" Text="{Binding U1Value}" HorizontalOptions="Center" />
+                                <Label Grid.Row="1" Grid.Column="7" Text="{Binding U2Value}" HorizontalOptions="Center" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Stroke="#777" StrokeThickness="1" Padding="12">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Схема" FontSize="18" FontAttributes="Bold"/>
+                            <Image Source="{Binding CurrentSchemeImage}"
+                                   HeightRequest="300"
+                                   Aspect="AspectFit"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <Border Grid.Column="1" Stroke="#777" StrokeThickness="1" Padding="16">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Управление" FontSize="18" FontAttributes="Bold"/>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="Включить схему" VerticalOptions="Center"/>
+                            <Switch IsToggled="{Binding IsSchemeEnabled}"/>
+                        </HorizontalStackLayout>
+
+                        <Button Text="Задание" Command="{Binding ShowTaskCommand}" />
+                        <Button Text="Вычисления" Command="{Binding ShowCalculationsCommand}" />
+                        <Button Text="Назад" Command="{Binding PreviousStepCommand}" IsVisible="{Binding CanGoBack}" />
+                        <Button Text="Далее" Command="{Binding NextStepCommand}" IsVisible="{Binding CanGoNext}" />
+                        <Button Text="Завершить" Command="{Binding FinishLabCommand}" IsVisible="{Binding CanFinish}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="3" Padding="10" Stroke="#777" StrokeThickness="1">
+                <Label Text="{Binding StatusText}" />
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

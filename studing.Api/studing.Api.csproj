@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Services\Logging\*.cs" Link="Logging\%(Filename)%(Extension)" />
+    <Compile Include="..\Model\Labs\Lab1Data.cs" Link="Model\Labs\Lab1Data.cs" />
+    <Compile Include="..\Model\Labs\Lab2Data.cs" Link="Model\Labs\Lab2Data.cs" />
+    <Compile Include="..\Model\Labs\Lab3Data.cs" Link="Model\Labs\Lab3Data.cs" />
+    <Compile Include="..\Model\Labs\Lab4Data.cs" Link="Model\Labs\Lab4Data.cs" />
+    <Compile Include="..\Services\IVariantGenerator.cs" Link="Services\IVariantGenerator.cs" />
+    <Compile Include="..\Services\VariantGenerator.cs" Link="Services\VariantGenerator.cs" />
+    <Compile Include="..\Services\VariantMath.cs" Link="Services\VariantMath.cs" />
+  </ItemGroup>
+</Project>

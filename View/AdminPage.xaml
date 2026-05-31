@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:studing.ViewModels"
+             x:Class="studing.View.AdminPage"
+             Shell.NavBarIsVisible="False"
+             Title="AdminPage">
+    <Grid RowDefinitions="Auto, *">
+
+        <Button Text="Добавить пользователя" 
+                Command="{Binding AddUserCommand}" 
+                Margin="10"/>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Users}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout Spacing="20" Padding="10">
+                        <Label Text="{Binding Username}" VerticalOptions="Center" FontAttributes="Bold"/>
+                        <Label Text="{Binding Role}" VerticalOptions="Center"/>
+                        <Label Text="{Binding Variant, StringFormat='Вариант: {0}'}" VerticalOptions="Center"/>
+                        <Label Text="{Binding AvailableTasks , StringFormat='Номера лаб: {0}'}" VerticalOptions="Center"/>
+
+                        <Button Text="Редактировать" 
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:AdminViewModel}}, Path=EditUserCommand}" 
+                                CommandParameter="{Binding .}" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
